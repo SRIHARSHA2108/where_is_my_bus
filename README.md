@@ -54,6 +54,55 @@ The app is a Flutter Material 3 application. The main UI layer is organized arou
 | `SharedPreferences` | Local profile, settings, identity, and payment preference storage |
 | `android/`, `ios/` | Platform permissions and Google Maps configuration |
 
+### Architecture diagram
+
+```mermaid
+flowchart LR
+    Passenger[Passenger]
+    Flutter[Flutter application]
+
+    subgraph UI[Presentation layer]
+        Splash[Splash and onboarding]
+        Auth[Login and sign-up]
+        Home[Dashboard and search]
+        Results[Bus results]
+        Details[Route details]
+        Profile[Profile and payments]
+        Map[Live map and tracking]
+    end
+
+    subgraph Domain[Application services]
+        Catalog[KsrtcRouteCatalog<br/>stop search and route slicing]
+        Language[LanguageStore<br/>English Kannada Hindi]
+        Preferences[SharedPreferences<br/>profile settings and payments]
+    end
+
+    subgraph Device[Device and platform services]
+        GoogleMaps[Google Maps SDK]
+        GPS[Geolocator and GPS]
+        Launcher[Phone and external actions]
+        AndroidIOS[Android and iOS permissions]
+    end
+
+    Passenger --> Flutter
+    Flutter --> Splash
+    Splash --> Auth
+    Auth --> Home
+    Home --> Catalog
+    Catalog --> Results
+    Results --> Details
+    Home --> Map
+    Home --> Profile
+    Auth --> Preferences
+    Profile --> Preferences
+    UI --> Language
+    Map --> GoogleMaps
+    Map --> GPS
+    Profile --> Launcher
+    AndroidIOS --> GoogleMaps
+    AndroidIOS --> GPS
+```
+
 ## End-to-end journey flow
 
 1. The passenger opens the app and sees the splash/onboarding experience.
